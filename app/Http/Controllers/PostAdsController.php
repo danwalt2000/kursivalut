@@ -2,30 +2,11 @@
  
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\DBController;
  
 class PostAdsController extends Controller
 {
-    public static function postToVk( $ads_id )
-    {
-        $posts = new DBController;
-        
-        // $access_token = env('VK_TOKEN_FOR_POST');
-        $access_token = Storage::get('/private/ivanov-token.txt');
-        $group_id = "-218361718"; // группа, в которую постятся записи
-        
-        $ad = $posts->getPostById($ads_id);
-        if( !count($ad) ) return; 
-
-        $ad = $ad[0]; 
-        $url = "https://api.vk.com/method/wall.post?access_token=" . $access_token . "&owner_id=" . $group_id . "&v=5.81&from_group=1&message=" . $ad['content'] . "&copyright=" . $ad['link'];
-        
-        PostAdsController::sendHttp($url);
-    }
-
     /*** 
         Схема работы серверов tg: один сервер слушает события в разных группах и отправляет 
         информацию на API приложения. Другой сервер администрирует аффилированные группы 
@@ -79,14 +60,8 @@ class PostAdsController extends Controller
         }
     }
     
-    public static function repostToTg( $ad_object )
-    {
-        $url = env("TG_LISTENER_DOMAIN") . "/api/messages.forwardMessages/?data[from_peer]=@".$ad_object["channel"]."&data[to_peer]=@". env("TG_CHANNEL_DOMAIN") . $ad_object["locale"] . "&data[id][0]=" . $ad_object["vk_id"];
-    }
-
     public static function getLastTgAd( $ad_object )
     {
-        $url = env("TG_LISTENER_DOMAIN") ."/api/messages.getHistory/?data[peer]=@" . env("TG_CHANNEL_DOMAIN") . $ad_object["locale"] . "&data[limit]=1";
         $json = PostAdsController::getJson($ad_object);
         if(!empty($json) && !empty($json->success)){
             return $json;

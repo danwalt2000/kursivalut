@@ -2,8 +2,6 @@
  
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
-use Log;
 use Config;
  
 class ParseUriController extends Controller
@@ -88,7 +86,6 @@ class ParseUriController extends Controller
             if(!empty($sort_matches[0]) && !empty($order_matches[0])) $sort = $sort_matches[0] . "_" . $order_matches[0];
             if(!empty($rate_matches[0])){
                 $rate = $rate_matches[0];
-                if( !empty($_GET["rate"]) && "false" == $rate ) $hint = ""; 
             } 
         }
         $path_parts = [ 

@@ -2,10 +2,6 @@
  
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
-use Log;
-use Config;
-use App\Http\Controllers\DBController;
-use App\Http\Controllers\CurrencyController;
  
 class AjaxController extends Controller
 {
@@ -22,13 +18,12 @@ class AjaxController extends Controller
         $search = $request->query('search') ?? '';
 
         $to_view['ads'] = DBController::getPosts( $table, "get", $sellbuy, $currency, $search, $offset );
-        return view('parts.feed', $to_view);;
+        return view('parts.feed', $to_view);
     }
 
     public function ajaxPost(Request $request){
         $input = $request->all();
-        $ad = DBController::getPhone($input);
-        if( empty($ad->phone) ) return $ad; 
-        return $ad->phone;
+        $phone = DBController::getPhone($input);
+        return empty($phone) ? '' : $phone;
     }
 }

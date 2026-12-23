@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Console\Commands;
-use App\Http\Controllers\DBController;
 use App\Http\Controllers\RatesController;
 
 use Illuminate\Console\Command;

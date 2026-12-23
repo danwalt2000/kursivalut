@@ -65,7 +65,7 @@ class GetAdsController extends Controller
         $access_token = env('VK_TOKEN');
         $count = 10;
         
-        $api = Config::get('common.api_keys')['vk'];;
+        $api = Config::get('common.api_keys')['vk'];
         $url_base = $api['url_key'];
 
         $url_base .= $access_token . '&'; // к vk добавляем токен

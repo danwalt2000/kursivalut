@@ -1,13 +1,9 @@
 <?php
  
 namespace App\Http\Controllers;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
-use Psr\Http\Message\RequestInterface;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Config;
-use App\Http\Controllers\GetAdsController;
 use App\Http\Controllers\ParseAdsController;
 use App\Http\Controllers\ParseUriController;
 use App\Http\Controllers\DBController;
@@ -110,7 +106,6 @@ class CurrencyController extends Controller
     public function store( Request $request )
     {
         if ( SessionController::isAllowed() && $request->path() == "all" )  {
-            $input = $request->all();
             $validated = $request->validate([
                 'sellbuy'   => 'required|in:sell,buy', 
                 'currency'  => 'required|in:Доллар,Евро,Гривна,Безнал руб.',
@@ -147,7 +142,7 @@ class CurrencyController extends Controller
             SessionController::updateAllowed();
         }
 
-        $this->to_view["ads"] = DBController::getPosts($this->table);;
+        $this->to_view["ads"] = DBController::getPosts($this->table);
         $this->to_view["is_allowed"] = SessionController::isAllowed();
         // $this->to_view["next_submit"] = SessionController::nextSubmit();
         return view('all', $this->to_view);

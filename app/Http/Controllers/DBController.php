@@ -1,13 +1,8 @@
 <?php
  
 namespace App\Http\Controllers;
-use Log;
-use Config;
-use Illuminate\Support\Facades\URL;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
-use Psr\Http\Message\RequestInterface;
  
 class DBController extends Controller
 {
