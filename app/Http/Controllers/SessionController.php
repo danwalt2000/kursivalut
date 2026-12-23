@@ -39,7 +39,9 @@ class SessionController extends Controller
             $geo_country = SessionController::getGeoIp();
 
             // пользователям из России и Украины ленту не показывать
-            $geo_allowed = !boolval(preg_match('/(UA|RU)/', $geo_country));
+            // $geo_allowed = !boolval(preg_match('/(UA|RU)/', $geo_country));
+            // лента открыта для всех регионов после переезда на kursivalut.top
+            $geo_allowed = true;
             // session()->put( 'geo_country', $geo_country );
             // session()->put( 'geo_allowed', $geo_allowed );
         }
