@@ -65,7 +65,7 @@ class DBController extends Controller
         $cut_by_time = time() - ($time_range * 60 * 60);
 
         return DB::table($table)
-                ->where("date", ">", $cut_by_time)
+                ->where("date", ">", (string) $cut_by_time)
                 ->where('type', 'like', "%" . $query . "%")
                 ->where('content_changed', 'like', "%" . $search_clean . "%")
                 ->where('rate', '>=', $rate_limit)
@@ -129,7 +129,7 @@ class DBController extends Controller
         return DB::table("rates")
                 ->where( 'locale', $locale )
                 ->where( 'currency', $currency )
-                ->where( 'time', '<', $time + 59*60 )
+                ->where( 'time', '<', (string) ($time + 59*60) )
                 ->orderBy( 'time', 'desc' )
                 ->first();
     }
@@ -138,8 +138,8 @@ class DBController extends Controller
         return DB::table("rates")
                 ->whereIn( 'locale', [$locale, 'stock'] )
                 ->where( 'currency', $currency )
-                ->where( 'time', '<', time() + 59*60 )
-                ->where( 'time', '>', $time_range )
+                ->where( 'time', '<', (string) (time() + 59*60) )
+                ->where( 'time', '>', (string) $time_range )
                 ->orderBy( 'time', 'desc' )
                 ->get(['average', 'time', 'locale']);
     }
@@ -149,8 +149,8 @@ class DBController extends Controller
     public static function getAvg( $table, $direction, $time,  $averages ){
         return DB::table($table)
                ->where( 'type', $direction )
-               ->where('date', '<', $time )
-               ->where('date', '>', $time - 24*60*60 )
+               ->where('date', '<', (string) $time )
+               ->where('date', '>', (string) ($time - 24*60*60) )
                ->where('rate', '>', $averages[0])
                ->where('rate', '<', $averages[1])
                ->avg("rate");
