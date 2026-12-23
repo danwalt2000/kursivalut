@@ -113,7 +113,7 @@ class PostAdsController extends Controller
             $ad_content = $ad_object["content"] . "\n❗️❗️❗️Объявление взято с сайта  👉 " . $link_to_site;
         }
 
-        $text = str_replace(" ", "%20", $ad_content);
+        $text = rawurlencode($ad_content);
         $to_peer = env("TG_CHANNEL_DOMAIN") . $ad_object["locale"];
         $url = env("TG_BOT_DOMAIN") . "/api/messages.sendMessage/?data[peer]=@". $to_peer . "&data[message]=" . $text;
 
