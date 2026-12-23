@@ -89,7 +89,7 @@ class SessionController extends Controller
         $domain = 'kursivalut';
         $table = 'donetsk';
         
-        if( $current_domain != $current_full_host || $current_domain == 'lugansk.kursivalut.ru'){
+        if( $current_domain != $current_full_host || $current_domain == 'lugansk.' . parse_url(config('app.url'), PHP_URL_HOST)){
             $table = explode('.', $current_full_host)[0];
         }
 

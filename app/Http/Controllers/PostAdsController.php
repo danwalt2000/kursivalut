@@ -133,7 +133,8 @@ class PostAdsController extends Controller
             $ad_content = "Сообщение " . $username . "не прошло модерацию и было удалено. Пожалуйста, ознакомьтесь с правилами публикации объявлений в группе";
         } else{
             $subdomain = $ad_object["locale"] == "donetsk" ? "" : $ad_object["locale"] . ".";
-            $link_to_site = "https://" . $subdomain . "kursivalut.ru/?wall=" . $ad_object["owner_id"] . "_" . $ad_object["vk_id"];
+            $site_host = parse_url(config('app.url'), PHP_URL_HOST);
+            $link_to_site = "https://" . $subdomain . $site_host . "/?wall=" . $ad_object["owner_id"] . "_" . $ad_object["vk_id"];
             $ad_content = $ad_object["content"] . "\n❗️❗️❗️Объявление взято с сайта  👉 " . $link_to_site;
         }
 
